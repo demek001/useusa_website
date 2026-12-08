@@ -1,4 +1,11 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="pt-BR"><head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TBD6JVZ4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Demonstração — Opa</title><meta name="description" content="Veja o Opa funcionando numa barbearia fictícia: agendamento pelo link, conversa no WhatsApp, painel com meta da semana e fechamento com extrato.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
@@ -96,7 +103,19 @@ body.captura .palco{display:block;margin:0}
 body.captura .celular{margin:0;box-shadow:none;max-width:380px}
 body.captura .troca-wa{display:none}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-</style></head><body>
+</style><link rel="canonical" href="https://useusa.com.br/opa/demo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Opa">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Demonstração — Opa">
+<meta property="og:description" content="Veja o Opa funcionando numa barbearia fictícia: agendamento pelo link, conversa no WhatsApp, painel com meta da semana e fechamento com extrato.">
+<meta property="og:url" content="https://useusa.com.br/opa/demo/">
+<meta property="og:image" content="https://useusa.com.br/assets/og-useusa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+</head><body>
 <header><a class="brand" href="/opa/">Opa</a><nav><a href="/opa/recursos/">Recursos</a><a href="/opa/comparativo/">Comparativo</a><a href="/opa/demo/">Demonstração</a><a href="/opa/blog/">Blog</a><a class="bt-nav" href="/opa/cadastro/">Testar grátis</a></nav></header><main>
 <h1>Veja como funciona.</h1>
 <p class="lead">Uma barbearia fictícia, a <strong>Barbearia Exemplo</strong>, com três barbeiros. Toque nas telas como se fosse no celular.</p>
@@ -110,7 +129,7 @@ body.captura .troca-wa{display:none}
 </div>
 
 <div class="palco" id="painel-demo" role="tabpanel" aria-live="polite">
-<div class="celular" aria-label="Tela do celular"><div class="barra-cel" aria-hidden="true"><span>9:41</span><span>●●●● 5G ▮</span></div><div class="tela" id="tela"></div></div>
+<div class="celular" role="group" aria-label="Tela do celular"><div class="barra-cel" aria-hidden="true"><span>9:41</span><span>●●●● 5G ▮</span></div><div class="tela" id="tela"></div></div>
 <div class="explica" id="explica"></div>
 </div>
 

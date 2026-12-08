@@ -1,4 +1,11 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="pt-BR"><head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TBD6JVZ4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cadastro — Opa</title><meta name="description" content="Deixe seus dados e avise-me quando o Opa estiver no ar. 7 dias grátis em todos os planos.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
@@ -25,7 +32,19 @@ legend{font:600 .95rem var(--fonte);margin-bottom:.35rem}
 .ok{margin-top:2rem;padding:1.5rem;border:1px solid var(--line);border-radius:16px}
 .ok h2{margin:0 0 .4rem}
 .priv{font-size:.85rem;color:var(--muted)}
-</style></head><body>
+</style><link rel="canonical" href="https://useusa.com.br/opa/cadastro/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Opa">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Cadastro — Opa">
+<meta property="og:description" content="Deixe seus dados e avise-me quando o Opa estiver no ar. 7 dias grátis em todos os planos.">
+<meta property="og:url" content="https://useusa.com.br/opa/cadastro/">
+<meta property="og:image" content="https://useusa.com.br/assets/og-useusa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+</head><body>
 <header><a class="brand" href="/opa/">Opa</a><nav><a href="/opa/recursos/">Recursos</a><a href="/opa/comparativo/">Comparativo</a><a href="/opa/demo/">Demonstração</a><a href="/opa/blog/">Blog</a><a class="bt-nav" href="/opa/cadastro/">Testar grátis</a></nav></header><main>
 <h1>Quero usar o Opa</h1>
 <p class="lead">Deixe seus dados e avisamos você assim que o Opa estiver no ar. 7 dias grátis em todos os planos.</p>
@@ -33,7 +52,7 @@ legend{font:600 .95rem var(--fonte);margin-bottom:.35rem}
 <form class="form" id="form" novalidate>
 <label class="campo">Seu nome<input name="nome" required minlength="2" maxlength="80" autocomplete="name"></label>
 <label class="campo">Nome do estabelecimento<input name="estabelecimento" required minlength="2" maxlength="100" autocomplete="organization"></label>
-<label class="campo">Endereço<input name="endereco" required minlength="5" maxlength="200" autocomplete="street-address"><small>Rua, número e bairro</small></label>
+<label class="campo">Endereço<input name="endereco" required minlength="5" maxlength="200" autocomplete="address-line1"><small>Rua, número e bairro</small></label>
 <label class="campo">Quantos profissionais atendem?<input name="profissionais" type="number" required min="1" max="50" inputmode="numeric"></label>
 <fieldset><legend>Tipo</legend><div class="radios">
 <label><input type="radio" name="tipo" value="barbearia" required> Barbearia</label>
@@ -59,10 +78,10 @@ legend{font:600 .95rem var(--fonte);margin-bottom:.35rem}
 </select></label>
 <label class="campo" id="campo-sistema-outro" hidden>Qual?<input name="sistema_outro" minlength="2" maxlength="60" placeholder="Nome do sistema"></label>
 <div class="duas">
-<label class="campo">WhatsApp<input name="whatsapp" type="tel" required inputmode="tel" autocomplete="tel-national" placeholder="(13) 99999-9999" maxlength="20"></label>
+<label class="campo">WhatsApp<input name="whatsapp" type="tel" required inputmode="tel" autocomplete="tel" placeholder="(13) 99999-9999" maxlength="20"></label>
 <label class="campo">E-mail<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
 </div>
-<label class="isca" aria-hidden="true">Não preencha<input name="site" tabindex="-1" autocomplete="off"></label>
+<div class="isca" aria-hidden="true"><label>Não preencha<input name="site" tabindex="-1" autocomplete="off"></label></div>
 <label class="aceite"><input type="checkbox" name="aceite" required> Aceito ser avisado por e-mail e WhatsApp quando o Opa estiver no ar.</label>
 <div class="msg erro" id="erro" role="alert" hidden></div>
 <button class="bt" type="submit" id="enviar">Enviar</button>

@@ -1,4 +1,11 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="pt-BR"><head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TBD6JVZ4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Opa — agenda pelo WhatsApp para barbearias e salões</title><meta name="description" content="O cliente agenda por um link, recebe a confirmação e o lembrete no WhatsApp, e o profissional fica sabendo de tudo sem atender o celular. 7 dias grátis.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
@@ -97,7 +104,19 @@ dialog::backdrop{background:rgba(10,14,20,.55)}
 .isca{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .msg{border-radius:12px;padding:.8rem 1rem;background:color-mix(in srgb,var(--coral) 12%,transparent)}
 [hidden]{display:none!important}
-</style></head><body>
+</style><link rel="canonical" href="https://useusa.com.br/opa/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Opa">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Opa — agenda pelo WhatsApp para barbearias e salões">
+<meta property="og:description" content="O cliente agenda por um link, recebe a confirmação e o lembrete no WhatsApp, e o profissional fica sabendo de tudo sem atender o celular. 7 dias grátis.">
+<meta property="og:url" content="https://useusa.com.br/opa/">
+<meta property="og:image" content="https://useusa.com.br/assets/og-useusa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+</head><body>
 <header><a class="brand" href="/opa/">Opa</a><nav><a href="/opa/recursos/">Recursos</a><a href="/opa/comparativo/">Comparativo</a><a href="/opa/demo/">Demonstração</a><a href="/opa/blog/">Blog</a><a class="bt-nav" href="/opa/cadastro/">Testar grátis</a></nav></header>
 <main>
 
@@ -164,7 +183,7 @@ dialog::backdrop{background:rgba(10,14,20,.55)}
 <div class="plano" role="listitem"><h3>Império</h3><p class="preco">R$ 366,50 <small>/mês</small></p><p class="det">até 20 profissionais</p><p class="ref">Porte de referência: cerca de 3.600 agendamentos por mês</p><a class="bt" href="/opa/cadastro/?plano=imperio">Testar o Império</a></div>
 </div>
 <p class="dica-rolar">Deslize para o lado para ver todos os planos.</p>
-<div class="sob"><p>Mais de 20 profissionais? Conte sua necessidade.<span>Montamos um plano sob medida para redes e espaços grandes.</span></p><button class="bt contorno" type="button" id="abrir-sob">Falar sobre um plano sob medida</button></div>
+<div class="sob" id="sob-medida"><p>Mais de 20 profissionais? Conte sua necessidade.<span>Montamos um plano sob medida para redes e espaços grandes.</span></p><button class="bt contorno" type="button" id="abrir-sob">Falar sobre um plano sob medida</button></div>
 <p class="planos-nota">Os agendamentos servem só de referência de porte: não há limite de agendamentos nem cobrança por mensagem.</p>
 </section>
 
@@ -201,11 +220,11 @@ dialog::backdrop{background:rgba(10,14,20,.55)}
 <label class="campo">Nome do estabelecimento<input name="estabelecimento" required minlength="2" maxlength="100" autocomplete="organization"></label>
 <label class="campo">Quantos profissionais?<input name="profissionais" type="number" required min="1" max="1000" inputmode="numeric" value="21"></label>
 <div class="duas">
-<label class="campo">WhatsApp<input name="whatsapp" type="tel" required inputmode="tel" autocomplete="tel-national" placeholder="(13) 99999-9999" maxlength="20"></label>
+<label class="campo">WhatsApp<input name="whatsapp" type="tel" required inputmode="tel" autocomplete="tel" placeholder="(13) 99999-9999" maxlength="20"></label>
 <label class="campo">E-mail<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
 </div>
 <label class="campo">Mensagem<textarea name="mensagem" required maxlength="1000" placeholder="Quantas unidades, o que precisa, como atende hoje…"></textarea></label>
-<label class="isca" aria-hidden="true">Não preencha<input name="site" tabindex="-1" autocomplete="off"></label>
+<div class="isca" aria-hidden="true"><label>Não preencha<input name="site" tabindex="-1" autocomplete="off"></label></div>
 <label class="aceite"><input type="checkbox" name="aceite" required> Aceito ser contatado por e-mail e WhatsApp sobre o Opa.</label>
 <div class="msg" id="erro-sob" role="alert" hidden></div>
 <button class="bt" type="submit" id="enviar-sob">Enviar</button>
