@@ -38,8 +38,8 @@ Todos os campos são obrigatórios. Na publicação, o `post.json` é apagado e 
 
 ## Quando publica
 
-O workflow `.github/workflows/publicar-posts-opa.yml` roda às 09h e às 15h (Brasília). O GitHub pode atrasar o agendamento em alguns minutos.
-Use `publicar_em` às 09:00 ou 15:00 para casar com as rodadas (2 posts por dia). Cada rodada abre um PR, faz squash merge na `main` e o Pages publica.
+O workflow `.github/workflows/publicar-posts-opa.yml` roda toda hora, no minuto 23 (UTC); publica o que tiver `publicar_em` vencido. O GitHub pode atrasar o agendamento em alguns minutos.
+Um post com `publicar_em` às 15:00 (Brasília) sai na rodada das 15h23, em média. Rodada com post vencido abre um PR, faz squash merge na `main` e o Pages publica. Rodada sem nada vencido termina sem branch e sem PR.
 
 Para rodar na hora: Actions → "Publicar posts agendados (Opa)" → Run workflow (marque `dry_run` para só simular).
 
