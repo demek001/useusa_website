@@ -13,6 +13,10 @@ Lê opa/blog/_agendados/<slug>/post.json. Para cada post cujo publicar_em
 Rodar da raiz do repositório.
   --dry-run          simula, sem gravar nada
   --agora <ISO>      usa esse instante como "agora" (teste), ex. 2026-12-12T15:00:00-03:00
+
+Post com post.json inválido é pulado (log "ERRO: <slug>: <motivo>") e listado em
+invalidos= no GITHUB_OUTPUT; os outros seguem. Erro no índice, no sitemap ou
+pasta de destino já existente para tudo.
 """
 import html
 import json
@@ -95,32 +99,76 @@ def inserir_no_sitemap(s, p):
     return linha_blog.sub(lambda m: m.group(1) + p["data_iso"] + m.group(2) + nova, s, count=1)
 
 
-def carregar(slug):
+INVALIDOS = []
+
+
+class PostInvalido(Exception):
+    pass
+
+
+def validar(slug):
     pasta = os.path.join(AGENDADOS, slug)
     meta = os.path.join(pasta, "post.json")
-    if not os.path.isfile(meta):
-        return None
-    p = json.load(open(meta, encoding="utf-8"))
-    faltando = [c for c in CAMPOS if not p.get(c)]
+    try:
+        p = json.load(open(meta, encoding="utf-8"))
+    except (ValueError, UnicodeDecodeError) as erro:
+        raise PostInvalido(f"post.json não é JSON válido ({erro})")
+    if not isinstance(p, dict):
+        raise PostInvalido("post.json não é um objeto JSON")
+    faltando = [c for c in CAMPOS if not isinstance(p.get(c), str) or not p.get(c).strip()]
     if faltando:
-        raise SystemExit(f"ERRO: {slug}/post.json sem {', '.join(faltando)}")
+        raise PostInvalido(f"post.json sem {', '.join(faltando)}")
     if p["slug"] != slug:
-        raise SystemExit(f"ERRO: slug {p['slug']!r} não bate com a pasta {slug!r}")
+        raise PostInvalido(f"slug {p['slug']!r} não bate com a pasta")
     if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
-        raise SystemExit(f"ERRO: slug inválido: {slug!r}")
+        raise PostInvalido("slug inválido (use minúsculas, números e hífen)")
     if not os.path.isfile(os.path.join(pasta, "index.html")):
-        raise SystemExit(f"ERRO: {slug}/index.html não existe")
+        raise PostInvalido("index.html não existe")
     if not os.path.isfile(os.path.join(BLOG, "img", p["img"])):
-        raise SystemExit(f"ERRO: capa opa/blog/img/{p['img']} não existe")
-    p["_quando"] = ler_iso(p["publicar_em"], f"{slug}: publicar_em")
+        raise PostInvalido(f"capa opa/blog/img/{p['img']} não existe")
+    try:
+        p["_quando"] = ler_iso(p["publicar_em"], "publicar_em")
+    except SystemExit as erro:
+        raise PostInvalido(str(erro).removeprefix("ERRO: "))
     return p
 
 
+def carregar(slug):
+    """Post válido -> dict. Sem post.json -> None. Inválido -> loga, guarda e retorna None."""
+    if not os.path.isfile(os.path.join(AGENDADOS, slug, "post.json")):
+        return None
+    try:
+        return validar(slug)
+    except PostInvalido as erro:
+        log(f"ERRO: {slug}: {erro}")
+        INVALIDOS.append(slug)
+        return None
+
+
+def gravar_saida(publicados):
+    saida = os.environ.get("GITHUB_OUTPUT")
+    if not saida:
+        return
+    with open(saida, "a") as f:
+        f.write(f"invalidos={', '.join(INVALIDOS)}\n")
+        if publicados:
+            f.write(f"publicados={', '.join(publicados)}\n")
+            f.write("houve_publicacao=true\n")
+
+
 def main():
+    publicados = publicar()
+    if INVALIDOS:
+        log(f"Posts inválidos na fila (não publicados): {', '.join(INVALIDOS)}")
+    gravar_saida(publicados)
+
+
+def publicar():
+    """Publica os posts na hora. Retorna os slugs publicados (vazio em dry-run)."""
     log(f"Agora: {AGORA.isoformat()}" + (" (dry-run)" if DRY else ""))
     if not os.path.isdir(AGENDADOS):
         log("Nada agendado.")
-        return
+        return []
 
     todos = [p for p in (carregar(s) for s in sorted(os.listdir(AGENDADOS))) if p]
     pendentes = sorted((p for p in todos if p["_quando"] <= AGORA), key=lambda p: p["_quando"])
@@ -130,7 +178,7 @@ def main():
 
     if not pendentes:
         log("Nenhum post para publicar agora.")
-        return
+        return []
 
     idx = open(BLOG_INDEX, encoding="utf-8").read()
     sm = open(SITEMAP, encoding="utf-8").read()
@@ -144,7 +192,7 @@ def main():
 
     if DRY:
         log("dry-run: nada gravado")
-        return
+        return []
 
     for p in pendentes:
         origem = os.path.join(AGENDADOS, p["slug"])
@@ -154,11 +202,7 @@ def main():
     open(BLOG_INDEX, "w", encoding="utf-8").write(idx)
     open(SITEMAP, "w", encoding="utf-8").write(sm)
 
-    saida = os.environ.get("GITHUB_OUTPUT")
-    if saida:
-        with open(saida, "a") as f:
-            f.write(f"publicados={', '.join(p['slug'] for p in pendentes)}\n")
-            f.write("houve_publicacao=true\n")
+    return [p["slug"] for p in pendentes]
 
 
 if __name__ == "__main__":

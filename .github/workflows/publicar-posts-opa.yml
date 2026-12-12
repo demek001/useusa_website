@@ -38,6 +38,7 @@ jobs:
           python-version: "3.12"
 
       - name: Publicar (dry-run)
+        id: simular
         if: inputs.dry_run == true
         run: python scripts/publicar-agendados-opa.py --dry-run
 
@@ -86,3 +87,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+
+      - name: Falhar se houve post inválido
+        if: always() && (steps.publicar.outputs.invalidos != '' || steps.simular.outputs.invalidos != '')
+        env:
+          INVALIDOS: ${{ steps.publicar.outputs.invalidos || steps.simular.outputs.invalidos }}
+        run: |
+          echo "::error::post.json inválido em opa/blog/_agendados: $INVALIDOS (ver o log do passo Publicar)"
+          exit 1
