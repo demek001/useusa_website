@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" role="img" aria-labelledby="t"><title id="t">Ilustração: menino sorrindo numa cadeira de barbearia com assento elevado, ao lado de uma máquina de cortar cabelo</title>
+<rect width="800" height="420" fill="#f4f4f1"/>
+<rect x="250" y="300" width="230" height="22" rx="11" fill="#17202b"/>
+<rect x="352" y="322" width="26" height="50" fill="#17202b"/>
+<rect x="300" y="366" width="130" height="16" rx="8" fill="#17202b"/>
+<rect x="262" y="262" width="206" height="42" rx="14" fill="#e0573f"/>
+<rect x="286" y="236" width="158" height="30" rx="10" fill="#ff7a62"/>
+<rect x="430" y="150" width="34" height="140" rx="14" fill="#17202b"/>
+<path d="M318 236 q47 -88 94 0 z" fill="#efe7dd"/>
+<path d="M300 200 q65 -70 130 0 v40 h-130z" fill="#fcfcfa" stroke="#e6e7e3" stroke-width="2"/>
+<circle cx="365" cy="150" r="52" fill="#c98c62"/>
+<path d="M313 146 a52 52 0 0 1 104 0 q-14 -20 -40 -18 q-10 10 -26 8 q-24 -4 -38 10z" fill="#3b2a22"/>
+<circle cx="347" cy="156" r="5" fill="#17202b"/><circle cx="383" cy="156" r="5" fill="#17202b"/>
+<path d="M348 176 q17 14 34 0" stroke="#17202b" stroke-width="4" fill="none" stroke-linecap="round"/>
+<g transform="translate(560 120) rotate(18)">
+<rect x="0" y="0" width="70" height="190" rx="22" fill="#17202b"/>
+<rect x="8" y="-14" width="54" height="22" rx="6" fill="#a1a9b3"/>
+<g stroke="#fcfcfa" stroke-width="3"><line x1="14" y1="-14" x2="14" y2="-22"/><line x1="26" y1="-14" x2="26" y2="-22"/><line x1="38" y1="-14" x2="38" y2="-22"/><line x1="50" y1="-14" x2="50" y2="-22"/></g>
+<circle cx="35" cy="70" r="10" fill="#0b6b5d"/>
+<rect x="20" y="100" width="30" height="60" rx="10" fill="#3a4656"/>
+</g>
+<g fill="#e0573f"><circle cx="160" cy="120" r="8"/><circle cx="130" cy="190" r="6"/><circle cx="190" cy="250" r="5"/><circle cx="660" cy="350" r="7"/><circle cx="700" cy="90" r="5"/></g>
+<rect x="60" y="384" width="680" height="10" rx="5" fill="#e6e7e3"/>
+</svg>
