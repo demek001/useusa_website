@@ -22,3 +22,8 @@ article li{margin:.35rem 0}
 .lista-posts a.titulo:hover{color:var(--coral-forte)}
 .lista-posts p{margin:.3rem 0 0;color:var(--muted)}
 .lista-posts img{display:block;width:100%;max-width:22rem;height:auto;border-radius:14px;margin-bottom:.6rem;background:var(--soft)}
+.tabela-rolagem{overflow-x:auto;margin:1rem 0}
+.tabela-precos{width:100%;border-collapse:collapse;font-size:.95rem}
+.tabela-precos th,.tabela-precos td{border-bottom:1px solid var(--line);padding:.55rem .5rem;text-align:left;vertical-align:top}
+.tabela-precos th{font-weight:800;background:var(--soft)}
+article h3{font-size:1.1rem;margin:1.4rem 0 .3rem}

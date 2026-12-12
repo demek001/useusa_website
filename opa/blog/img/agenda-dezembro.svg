@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" role="img" aria-labelledby="t"><title id="t">Ilustração: uma agenda de dezembro com sexta e sábado cheios e dias da semana com horários livres</title>
+<rect width="800" height="420" fill="#f4f4f1"/>
+<rect x="70" y="40" width="660" height="330" rx="24" fill="#fcfcfa" stroke="#e6e7e3" stroke-width="2"/>
+<rect x="70" y="40" width="660" height="64" rx="24" fill="#17202b"/><rect x="70" y="80" width="660" height="24" fill="#17202b"/>
+<text x="400" y="82" text-anchor="middle" font-family="Manrope,system-ui,sans-serif" font-weight="800" font-size="26" fill="#fcfcfa">DEZEMBRO</text>
+<g font-family="Manrope,system-ui,sans-serif" font-weight="800" font-size="18" fill="#5d6672" text-anchor="middle">
+<text x="135" y="138">TER</text><text x="245" y="138">QUA</text><text x="355" y="138">QUI</text><text x="475" y="138" fill="#e0573f">SEX</text><text x="605" y="138" fill="#e0573f">SÁB</text>
+</g>
+<g fill="#e6e7e3">
+<rect x="95" y="156" width="80" height="34" rx="8"/><rect x="95" y="200" width="80" height="34" rx="8"/>
+<rect x="205" y="156" width="80" height="34" rx="8"/><rect x="205" y="244" width="80" height="34" rx="8"/>
+<rect x="315" y="200" width="80" height="34" rx="8"/>
+</g>
+<g fill="#0b6b5d" opacity=".9">
+<rect x="95" y="244" width="80" height="34" rx="8"/><rect x="95" y="288" width="80" height="34" rx="8"/>
+<rect x="205" y="200" width="80" height="34" rx="8"/><rect x="205" y="288" width="80" height="34" rx="8"/>
+<rect x="315" y="156" width="80" height="34" rx="8"/><rect x="315" y="244" width="80" height="34" rx="8"/><rect x="315" y="288" width="80" height="34" rx="8"/>
+</g>
+<g fill="#e0573f">
+<rect x="425" y="156" width="100" height="34" rx="8"/><rect x="425" y="200" width="100" height="34" rx="8"/><rect x="425" y="244" width="100" height="34" rx="8"/><rect x="425" y="288" width="100" height="34" rx="8"/>
+<rect x="555" y="156" width="100" height="34" rx="8"/><rect x="555" y="200" width="100" height="34" rx="8"/><rect x="555" y="244" width="100" height="34" rx="8"/><rect x="555" y="288" width="100" height="34" rx="8"/>
+</g>
+<g font-family="Manrope,system-ui,sans-serif" font-weight="800" font-size="15" fill="#fcfcfa" text-anchor="middle">
+<text x="135" y="266">livre</text><text x="135" y="310">livre</text><text x="245" y="222">livre</text><text x="245" y="310">livre</text>
+<text x="355" y="178">livre</text><text x="355" y="266">livre</text><text x="355" y="310">livre</text>
+<text x="475" y="178">cheio</text><text x="475" y="222">cheio</text><text x="475" y="266">cheio</text><text x="475" y="310">cheio</text>
+<text x="605" y="178">cheio</text><text x="605" y="222">cheio</text><text x="605" y="266">cheio</text><text x="605" y="310">cheio</text>
+</g>
+<text x="400" y="352" text-anchor="middle" font-family="Manrope,system-ui,sans-serif" font-weight="600" font-size="16" fill="#5d6672">Cerca de 40% dos horários caem na sexta e no sábado</text>
+<rect x="60" y="384" width="680" height="10" rx="5" fill="#e6e7e3"/>
+</svg>
