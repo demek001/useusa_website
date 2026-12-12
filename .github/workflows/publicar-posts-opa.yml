@@ -2,9 +2,9 @@ name: Publicar posts agendados (Opa)
 
 on:
   schedule:
-    # 09:00 e 15:00 no horário de Brasília (UTC-3) = 12:00 e 18:00 UTC
-    - cron: "0 12 * * *"
-    - cron: "0 18 * * *"
+    # Toda hora, no minuto 23 (fora da hora cheia, quando o GitHub atrasa menos).
+    # Publica o que tiver publicar_em vencido; sem nada vencido, termina sem branch e sem PR.
+    - cron: "23 * * * *"
   workflow_dispatch:
     inputs:
       dry_run:
