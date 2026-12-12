@@ -27,3 +27,4 @@ article li{margin:.35rem 0}
 .tabela-precos th,.tabela-precos td{border-bottom:1px solid var(--line);padding:.55rem .5rem;text-align:left;vertical-align:top}
 .tabela-precos th{font-weight:800;background:var(--soft)}
 article h3{font-size:1.1rem;margin:1.4rem 0 .3rem}
+article blockquote{margin:.5rem 0 1.1rem;padding:.8rem 1rem;background:var(--soft);border-left:4px solid var(--coral);border-radius:8px;line-height:1.55}
