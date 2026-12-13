@@ -1,0 +1,173 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de faltas para barbearia: quanto a cadeira vazia custa — Opa</title><meta name="description" content="Veja quanto as faltas custam por mês na sua barbearia e quanto um lembrete costuma evitar, segundo os estudos. Três números, com as fontes.">
+<link rel="canonical" href="https://useusa.com.br/opa/calculadora-faltas/">
+<meta property="og:type" content="website"><meta property="og:title" content="Calculadora de faltas para barbearia: quanto a cadeira vazia custa — Opa"><meta property="og:description" content="Veja quanto as faltas custam por mês na sua barbearia e quanto um lembrete costuma evitar, segundo os estudos. Três números, com as fontes."><meta property="og:url" content="https://useusa.com.br/opa/calculadora-faltas/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/opa/estilo.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Calculadora de faltas para barbearia", "url": "https://useusa.com.br/opa/calculadora-faltas/", "description": "Veja quanto as faltas custam por mês na sua barbearia e quanto um lembrete costuma evitar, segundo os estudos.", "inLanguage": "pt-BR", "publisher": {"@type": "Organization", "name": "Opa", "url": "https://useusa.com.br/opa/"}}</script>
+<style>
+[hidden]{display:none!important}
+.calc{display:grid;gap:1.2rem;margin-top:1.5rem;max-width:34rem}
+.campo{display:flex;flex-direction:column;gap:.3rem;font:600 .95rem var(--fonte)}
+.campo input{font:600 1.15rem var(--fonte);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px;padding:.65rem .75rem;max-width:12rem}
+.campo input:focus{outline:3px solid color-mix(in srgb,var(--coral) 45%,transparent);outline-offset:1px;border-color:var(--coral)}
+.campo small{font:400 .85rem var(--fonte);color:var(--muted)}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{font:600 .95rem var(--fonte);margin-bottom:.45rem;padding:0}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap}
+.chips button{font:600 1rem var(--fonte);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:.45rem 1rem;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--coral);border-color:var(--coral);color:#fff}
+@media (prefers-color-scheme:dark){.chips button[aria-pressed="true"]{color:#16110f}}
+.resultado{margin:1.8rem 0;padding:1.3rem 1.3rem 1.2rem;border-radius:18px;background:var(--soft);max-width:34rem}
+.r-rot{margin:0;color:var(--muted);font:600 .92rem var(--fonte)}
+.r-num{margin:.1rem 0 .9rem;font:800 1.6rem/1.2 var(--fonte);letter-spacing:-.02em}
+.r-num.grande{font-size:2.1rem;margin-bottom:.15rem}
+.r-sub{margin:0 0 .9rem;color:var(--muted)}
+.r-lembrete{border-top:1px solid var(--line);padding-top:.9rem}
+.r-lembrete .r-num{color:var(--coral-forte);margin-bottom:.15rem;font-size:1.4rem}
+.r-nota{font-size:.88rem;color:var(--muted);margin:.2rem 0 1.1rem}
+.r-erro{margin:0;font-weight:600}
+.bt{display:inline-block;background:var(--coral);color:#fff;text-decoration:none;font:800 1.05rem var(--fonte);padding:.9rem 1.5rem;border-radius:999px}
+.bt:hover{background:var(--coral-forte);color:#fff}
+@media (prefers-color-scheme:dark){.bt,.bt:hover{color:#16110f}}
+.bt-sec{display:inline-block;font:600 1rem var(--fonte);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:.7rem 1.2rem;text-decoration:none}
+.bt-sec:hover{border-color:var(--coral)}
+.conta{background:var(--soft);border-radius:14px;padding:1rem 1.2rem;margin:1rem 0}
+.conta p{margin:.25rem 0}
+.nota{color:var(--muted);font-size:.9rem;border-left:3px solid var(--line);padding-left:.9rem;margin-top:1.2rem}
+.cta-post{margin:2.4rem 0 1rem;padding:1.6rem;border-radius:18px;background:var(--soft);text-align:center}
+.cta-post p{margin:.2rem auto 1rem}
+.fontes{font-size:.88rem;color:var(--muted);border-top:1px solid var(--line);margin-top:2rem;padding-top:1rem}
+.fontes a{color:var(--muted)}
+</style>
+</head><body>
+<header><a class="brand" href="/opa/">Opa</a><nav><a href="/opa/recursos/">Recursos</a><a href="/opa/comparativo/">Comparativo</a><a href="/opa/demo/">Demonstração</a><a href="/opa/blog/">Blog</a><a class="bt-nav" href="/opa/cadastro/">Testar grátis</a></nav></header><main>
+<h1>Calculadora de faltas: quanto a cadeira vazia custa por mês</h1>
+<p class="lead">Três números e você vê quanto dinheiro fica na cadeira vazia todo mês, e quanto um lembrete costuma evitar, segundo os estudos.</p>
+
+<form class="calc" id="calc" novalidate>
+<label class="campo">Horários marcados por semana
+<input id="marcados" name="marcados" type="text" inputmode="numeric" autocomplete="off" value="60">
+<small>Some todos os barbeiros. Uma cadeira com 8 clientes por dia, 6 dias por semana, dá 48.</small></label>
+<fieldset class="campo"><legend>De cada 100 clientes marcados, quantos faltam sem avisar?</legend>
+<div class="chips" id="chips"><button type="button" data-faltas="5" aria-pressed="false">5</button><button type="button" data-faltas="10" aria-pressed="false">10</button><button type="button" data-faltas="15" aria-pressed="false">15</button><button type="button" data-faltas="20" aria-pressed="false">20</button></div>
+<label class="campo" style="margin-top:.6rem">Ou digite o seu número
+<input id="faltas" name="faltas" type="text" inputmode="decimal" autocomplete="off" value="10"></label>
+<small>Não sabe? Conte as faltas sem aviso das últimas 4 semanas e divida pelos horários marcados no mesmo período.</small></fieldset>
+<label class="campo">Ticket médio (R$)
+<input id="ticket" name="ticket" type="text" inputmode="decimal" autocomplete="off" value="50">
+<small>Quanto o cliente paga, em média, por atendimento.</small></label>
+</form>
+
+<section class="resultado" id="resultado" aria-live="polite">
+<div id="r-ok">
+<p class="r-rot">Faltas por mês</p>
+<p class="r-num" id="r-faltas">26</p>
+<p class="r-rot">Dinheiro na cadeira vazia</p>
+<p class="r-num grande" id="r-mes">R$ 1.300 por mês</p>
+<p class="r-sub" id="r-ano">R$ 15.600 por ano</p>
+<div class="r-lembrete">
+<p class="r-rot">Quanto um lembrete costuma evitar</p>
+<p class="r-num" id="r-evita">de R$ 325 a R$ 429 por mês</p>
+<p class="r-sub" id="r-evita-ano">de R$ 3.900 a R$ 5.148 por ano</p>
+</div>
+<p class="r-nota">Estimativa com base em estudos da área da saúde, que mostram de 25% a 33% menos faltas com lembrete. Não é promessa: o resultado depende dos seus clientes.</p>
+<a class="bt-sec" id="enviar" href="https://wa.me/?text=" target="_blank" rel="noopener">Enviar esta conta pelo WhatsApp</a>
+</div>
+<p class="r-erro" id="r-erro" hidden>Confira os números: horários de 1 a 3.000 por semana, faltas de 0 a 60 a cada 100 e ticket de R$ 1 a R$ 5.000.</p>
+</section>
+<noscript><p class="nota">A calculadora precisa de JavaScript ligado. A conta à mão está logo abaixo, em "Como a conta é feita".</p></noscript>
+
+<h2>Como a conta é feita</h2>
+<div class="conta"><p><strong>Faltas por mês</strong> = horários marcados por semana × 4,3 × faltas a cada 100 ÷ 100, arredondado.</p>
+<p><strong>Dinheiro na cadeira vazia</strong> = faltas por mês × ticket médio. Por ano, vezes 12.</p>
+<p><strong>Quanto o lembrete evita</strong> = dinheiro na cadeira vazia × 25% a 33%.</p></div>
+<p>De onde vêm os 25% e os 33%:</p>
+<ul>
+<li><strong>25%:</strong> numa <a href="https://bmjopen.bmj.com/content/6/10/e012116" rel="noopener">meta-análise de 21 estudos com sorteio, publicada no BMJ Open em 2016</a>, o lembrete por mensagem cortou o risco de falta em 25%. As faltas foram de 21% para 15%.</li>
+<li><strong>33%:</strong> na <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6485985/" rel="noopener">revisão Cochrane de 2013</a>, as faltas foram de 32% para 21% no conjunto dos estudos, cerca de um terço a menos. No <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7310733/" rel="noopener">teste de Israel, de 2020</a>, trocar o texto do lembrete levou as faltas de 21,1% para 14,2%, também cerca de um terço a menos.</li>
+</ul>
+
+<h2>O que a conta não pega</h2>
+<ul>
+<li><strong>Pode ser mais.</strong> Quem cancela antes libera o horário para outro cliente. A conta não soma esse encaixe.</li>
+<li><strong>Pode ser menos.</strong> Num <a href="https://acimed.sld.cu/index.php/acimed/article/download/1566/pdf_44" rel="noopener">estudo com sorteio em Vitória (ES)</a>, o aviso pelo WhatsApp não mudou as faltas de forma significativa. Lembrete resolve esquecimento, não desistência.</li>
+<li><strong>Não há estudo independente em barbearia.</strong> Os números vêm da área da saúde. Empresas de agenda e de SMS falam em 25% a 70% menos faltas, com dados próprios e sem estudo independente.</li>
+</ul>
+<p>Todos os estudos, com os números, estão no post <a href="/opa/blog/lembrete-whatsapp-reduz-faltas/">Lembrete no WhatsApp reduz falta de cliente?</a></p>
+
+<h2>Onde o Opa entra</h2>
+<p>O Opa não traz cliente novo e não enche a agenda. Ele manda a confirmação quando o cliente marca e, na véspera, o lembrete no WhatsApp, com a opção de remarcar ou cancelar. O horário cancelado volta na hora para a agenda. E com o "Chegou? Pagou?", cada falta fica registrada: no painel, você vê as faltas de verdade, por barbeiro, e pode refazer esta conta com o seu número real.</p>
+<p class="nota">O Opa está em fase de demonstração. O lembrete ao cliente e as mensagens saindo do número da barbearia entram junto com a conexão do WhatsApp da barbearia.</p>
+<div class="cta-post"><p><strong>Experimente o Opa na sua barbearia.</strong> Sem fidelidade e sem multa.</p><a class="bt" href="/opa/cadastro/">Testar 7 dias grátis</a></div>
+<p class="fontes">Fontes: Robotham e outros, BMJ Open (2016); Gurol-Urganci e outros, revisão Cochrane (2013); Berliner Senderey e outros, PLoS ONE (2020); Rodrigues e outros, estudo da Ufes (2020); páginas da Booksy, da EZ Texting e da Vagaro. 4,3 é o número médio de semanas num mês. Os valores que aparecem ao abrir a página são um exemplo com números fictícios.</p>
+</main><footer><p>Opa · CNPJ 66.824.150/0001-28.<br>Contato: <a href="mailto:contato@useusa.com.br">contato@useusa.com.br</a></p>
+<p><a href="/opa/recursos/">Recursos</a> · <a href="/opa/comparativo/">Comparativo</a> · <a href="/opa/demo/">Demonstração</a> · <a href="/opa/blog/">Blog</a> · <a href="mailto:contato@useusa.com.br?subject=Suporte%20Opa">Suporte</a> · <a href="/opa/seguranca/">Segurança</a> · <a href="/privacidade/">Política de privacidade</a> · <a href="/termos/">Termos de uso</a> · <a href="/exclusao-de-dados/">Exclusão de dados</a></p></footer>
+<script>
+(() => {
+  "use strict";
+  // Conta: faltas/mês = marcados por semana × 4,3 × faltas a cada 100 ÷ 100 (arredondado); custo = faltas × ticket.
+  // O lembrete evita de 25% (BMJ Open 2016, RR 0,75) a 33% (Cochrane 2013; teste de Israel 2020) do custo.
+  const SEMANAS = 4.3, K_MIN = 0.25, K_MAX = 0.33;
+  const PAGINA = "https://useusa.com.br/opa/calculadora-faltas/";
+  const LIMITES = { marcados: [1, 3000], faltas: [0, 60], ticket: [1, 5000] };
+  const $ = (id) => document.getElementById(id);
+  const campos = { marcados: $("marcados"), faltas: $("faltas"), ticket: $("ticket") };
+  const chips = [...document.querySelectorAll("#chips button")];
+  const moeda = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0, minimumFractionDigits: 0 });
+  const inteiro = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 0 });
+  const reais = (v) => moeda.format(Math.round(v));
+
+  // Aceita "50", "50,90", "1.300" e "1.300,50".
+  const ler = (texto) => {
+    let s = String(texto ?? "").trim().replace(/\s|R\$/g, "");
+    if (!s) return NaN;
+    if (s.includes(",")) s = s.replace(/\./g, "").replace(",", ".");
+    else if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, "");
+    if (!/^\d+(\.\d+)?$/.test(s)) return NaN;
+    return Number(s);
+  };
+  const valido = (nome, v) => Number.isFinite(v) && v >= LIMITES[nome][0] && v <= LIMITES[nome][1];
+
+  // Números vindos do link (?marcados=60&faltas=10&ticket=50) preenchem a calculadora.
+  try {
+    const q = new URLSearchParams(location.search);
+    for (const nome of Object.keys(campos)) {
+      const v = ler(q.get(nome));
+      if (valido(nome, v)) campos[nome].value = String(v).replace(".", ",");
+    }
+  } catch (e) { /* sem parâmetros */ }
+
+  function calcular() {
+    const m = ler(campos.marcados.value), f = ler(campos.faltas.value), t = ler(campos.ticket.value);
+    for (const b of chips) b.setAttribute("aria-pressed", String(Number(b.dataset.faltas) === f));
+    const ok = valido("marcados", m) && valido("faltas", f) && valido("ticket", t);
+    $("r-ok").hidden = !ok;
+    $("r-erro").hidden = ok;
+    if (!ok) return;
+
+    const faltasMes = Math.round(m * SEMANAS * f / 100);
+    const custoMes = faltasMes * t;
+    const evitaMin = custoMes * K_MIN, evitaMax = custoMes * K_MAX;
+    $("r-faltas").textContent = inteiro.format(faltasMes);
+    $("r-mes").textContent = `${reais(custoMes)} por mês`;
+    $("r-ano").textContent = `${reais(custoMes * 12)} por ano`;
+    $("r-evita").textContent = `de ${reais(evitaMin)} a ${reais(evitaMax)} por mês`;
+    $("r-evita-ano").textContent = `de ${reais(evitaMin * 12)} a ${reais(evitaMax * 12)} por ano`;
+
+    const params = new URLSearchParams({ marcados: String(m), faltas: String(f), ticket: String(t) });
+    const link = `${PAGINA}?${params}`;
+    const texto = `Conta das faltas da barbearia: ${inteiro.format(faltasMes)} faltas por mês, ${reais(custoMes)} na cadeira vazia. ` +
+      `Um lembrete costuma evitar de ${reais(evitaMin)} a ${reais(evitaMax)} por mês, segundo os estudos. Refaça com os seus números: ${link}`;
+    $("enviar").href = `https://wa.me/?text=${encodeURIComponent(texto)}`;
+    try { history.replaceState(null, "", `${location.pathname}?${params}`); } catch (e) { /* visualização sem histórico */ }
+  }
+
+  for (const el of Object.values(campos)) el.addEventListener("input", calcular);
+  for (const b of chips) b.addEventListener("click", () => { campos.faltas.value = b.dataset.faltas; calcular(); });
+  $("calc").addEventListener("submit", (ev) => { ev.preventDefault(); calcular(); });
+  calcular();
+})();
+</script>
+</body></html>
