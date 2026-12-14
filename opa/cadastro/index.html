@@ -70,7 +70,8 @@ legend{font:600 .95rem var(--fonte);margin-bottom:.35rem}
 </form>
 <div class="ok" id="ok" role="status" tabindex="-1" hidden><h2>Recebido!</h2><p>Você será avisado quando o Opa estiver no ar.</p><p><a href="/opa/demo/">Ver a demonstração</a> · <a href="/opa/recursos/">Ver os recursos</a></p></div>
 </main><footer><p>Opa · CNPJ 66.824.150/0001-28.<br>Contato: <a href="mailto:contato@useusa.com.br">contato@useusa.com.br</a></p>
-<p><a href="/opa/recursos/">Recursos</a> · <a href="/opa/comparativo/">Comparativo</a> · <a href="/opa/demo/">Demonstração</a> · <a href="/opa/blog/">Blog</a> · <a href="mailto:contato@useusa.com.br?subject=Suporte%20Opa">Suporte</a> · <a href="/opa/seguranca/">Segurança</a> · <a href="/privacidade/">Política de privacidade</a> · <a href="/termos/">Termos de uso</a> · <a href="/exclusao-de-dados/">Exclusão de dados</a></p></footer><script>
+<p><a href="/opa/recursos/">Recursos</a> · <a href="/opa/comparativo/">Comparativo</a> · <a href="/opa/demo/">Demonstração</a> · <a href="/opa/blog/">Blog</a> · <a href="mailto:contato@useusa.com.br?subject=Suporte%20Opa">Suporte</a> · <a href="/opa/seguranca/">Segurança</a> · <a href="/privacidade/">Política de privacidade</a> · <a href="/termos/">Termos de uso</a> · <a href="/exclusao-de-dados/">Exclusão de dados</a></p>
+<p>Para outros profissionais: <a href="/opa/salao-de-beleza/">Salão de beleza</a> · <a href="/opa/estetica/">Estética</a> · <a href="/opa/personal-trainer/">Personal trainer</a> · <a href="/opa/manicure/">Manicure</a></p></footer><script>
 (() => {
   "use strict";
   // Envia para a Edge Function usab_leads. Nada de chave na página. Em localhost, usa a função rodando na máquina.
@@ -94,6 +95,18 @@ legend{font:600 .95rem var(--fonte);margin-bottom:.35rem}
   const pedido = new URLSearchParams(location.search).get("plano");
   const PLANO = pedido === null ? null : (Object.hasOwn(PLANOS, pedido) ? pedido : "solo");
   if (PLANO) { const el = document.getElementById("plano-escolhido"); el.textContent = `Plano escolhido: ${PLANOS[PLANO]}. Você pode mudar depois.`; el.hidden = false; }
+  // Página de profissão de onde a pessoa veio (?profissao=salao-de-beleza, estetica, personal-trainer ou manicure):
+  // já marca o tipo (estética vira "Outro: Clínica de estética") e vai junto no envio. Valor desconhecido é ignorado.
+  const PROFISSOES = { "salao-de-beleza": ["salao", ""], "estetica": ["outro", "Clínica de estética"], "personal-trainer": ["personal", ""], "manicure": ["manicure", ""] };
+  const pedidoProf = new URLSearchParams(location.search).get("profissao");
+  const PROFISSAO = pedidoProf !== null && Object.hasOwn(PROFISSOES, pedidoProf) ? pedidoProf : null;
+  if (PROFISSAO) {
+    const [tipo, qual] = PROFISSOES[PROFISSAO];
+    const radio = form.querySelector(`input[name="tipo"][value="${tipo}"]`);
+    radio.checked = true;
+    ligarQual("campo-tipo-outro", tipo === "outro");
+    if (qual) form.querySelector('input[name="tipo_outro"]').value = qual;
+  }
   const mostrarErro = (m) => { erro.textContent = m; erro.hidden = false; erro.scrollIntoView({ block: "center" }); };
   form.addEventListener("submit", async (ev) => {
     ev.preventDefault();
@@ -110,7 +123,7 @@ legend{font:600 .95rem var(--fonte);margin-bottom:.35rem}
       nome: f.get("nome"), estabelecimento: f.get("estabelecimento"), endereco: f.get("endereco"), profissionais: Number(f.get("profissionais")),
       tipo: f.get("tipo"), tipo_outro: f.get("tipo") === "outro" ? f.get("tipo_outro") : null,
       sistema_atual: f.get("sistema_atual"), sistema_outro: f.get("sistema_atual") === "outro" ? f.get("sistema_outro") : null,
-      whatsapp: f.get("whatsapp"), email: f.get("email"), aceite: f.get("aceite") === "on", site: f.get("site") || "", d: Math.round(performance.now() - montado), plano: PLANO,
+      whatsapp: f.get("whatsapp"), email: f.get("email"), aceite: f.get("aceite") === "on", site: f.get("site") || "", d: Math.round(performance.now() - montado), plano: PLANO, profissao: PROFISSAO,
     };
     bt.disabled = true; bt.textContent = "Enviando…";
     try {
