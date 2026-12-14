@@ -7,6 +7,12 @@ Cada post fica numa pasta `opa/blog/_agendados/<slug>/` com dois arquivos:
 
 Pastas que começam com `_` são ignoradas pelo GitHub Pages (Jekyll): o post só fica público quando é movido.
 
+## Modelo
+
+Para um post novo, copie `_modelo/` para `_agendados/<slug>/` e troque os `{{...}}`. O modelo já traz o cabeçalho, o rodapé com "Para outros profissionais" e o JSON-LD do artigo. A pasta `_modelo` não tem `post.json`, então o script nunca a publica.
+
+Na publicação, o script garante o bloco "Para outros profissionais" no rodapé: se faltar, ele insere antes de `</footer>`. Post sem `</footer>` (ou com mais de um) é tratado como inválido e não sai.
+
 ## post.json
 
 ```json
