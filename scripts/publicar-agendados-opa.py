@@ -7,6 +7,8 @@ Lê opa/blog/_agendados/<slug>/post.json. Para cada post cujo publicar_em
 (ISO 8601 com fuso, ex. 2026-12-12T15:00:00-03:00) já chegou:
   1. move opa/blog/_agendados/<slug>/ -> opa/blog/<slug>/ (sem o post.json)
   2. insere o card no topo de <ul class="lista-posts"> em opa/blog/index.html
+  2b. garante o rodapé "Para outros profissionais" no index.html do post
+      (insere antes de </footer> se faltar; post sem </footer> é inválido)
   3. adiciona a URL ao sitemap.xml logo abaixo de /opa/blog/ (lastmod = data_iso)
      e atualiza o lastmod de /opa/blog/
 
@@ -33,6 +35,11 @@ BLOG_INDEX = os.path.join(BLOG, "index.html")
 SITEMAP = os.path.join(RAIZ, "sitemap.xml")
 BASE = "https://useusa.com.br"
 URL_BLOG = f"{BASE}/opa/blog/"
+RODAPE_PROFISSOES = (
+    '<p>Para outros profissionais: <a href="/opa/salao-de-beleza/">Salão de beleza</a> · '
+    '<a href="/opa/estetica/">Estética</a> · <a href="/opa/personal-trainer/">Personal trainer</a> · '
+    '<a href="/opa/manicure/">Manicure</a></p>'
+)
 CAMPOS = ("slug", "publicar_em", "titulo", "desc", "img", "alt", "data_iso", "data_card", "read")
 
 DRY = "--dry-run" in sys.argv
@@ -99,6 +106,15 @@ def inserir_no_sitemap(s, p):
     return linha_blog.sub(lambda m: m.group(1) + p["data_iso"] + m.group(2) + nova, s, count=1)
 
 
+def com_rodape(s):
+    """index.html do post com o bloco "Para outros profissionais" no rodapé (idempotente)."""
+    if "Para outros profissionais" in s:
+        return s
+    if s.count("</footer>") != 1:
+        raise PostInvalido("index.html sem </footer> (ou com mais de um)")
+    return s.replace("</footer>", RODAPE_PROFISSOES + "</footer>", 1)
+
+
 INVALIDOS = []
 
 
@@ -124,6 +140,7 @@ def validar(slug):
         raise PostInvalido("slug inválido (use minúsculas, números e hífen)")
     if not os.path.isfile(os.path.join(pasta, "index.html")):
         raise PostInvalido("index.html não existe")
+    com_rodape(open(os.path.join(pasta, "index.html"), encoding="utf-8").read())
     if not os.path.isfile(os.path.join(BLOG, "img", p["img"])):
         raise PostInvalido(f"capa opa/blog/img/{p['img']} não existe")
     try:
@@ -197,6 +214,12 @@ def publicar():
     for p in pendentes:
         origem = os.path.join(AGENDADOS, p["slug"])
         os.remove(os.path.join(origem, "post.json"))  # não publicar o json
+        pagina = os.path.join(origem, "index.html")
+        antes = open(pagina, encoding="utf-8").read()
+        depois = com_rodape(antes)
+        if depois != antes:
+            open(pagina, "w", encoding="utf-8", newline="").write(depois)
+            log("  · rodapé \"Para outros profissionais\" incluído")
         shutil.move(origem, os.path.join(BLOG, p["slug"]))
         log(f"  · publicado em /opa/blog/{p['slug']}/")
     open(BLOG_INDEX, "w", encoding="utf-8").write(idx)
