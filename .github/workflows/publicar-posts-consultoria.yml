@@ -1,0 +1,97 @@
+name: Publicar posts agendados (consultoria)
+
+on:
+  schedule:
+    # Toda hora, no minuto 41 (o do blog do Opa roda no 23, para não disputarem o sitemap) (fora da hora cheia, quando o GitHub atrasa menos).
+    # Publica o que tiver publicar_em vencido; sem nada vencido, termina sem branch e sem PR.
+    - cron: "41 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Simular sem commitar"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  pages: write
+
+concurrency:
+  group: publicar-posts-consultoria
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Publicar (dry-run)
+        id: simular
+        if: inputs.dry_run == true
+        run: python scripts/publicar-agendados-consultoria.py --dry-run
+
+      - name: Publicar
+        id: publicar
+        if: inputs.dry_run != true
+        run: python scripts/publicar-agendados-consultoria.py
+
+      - name: Criar branch e enviar alterações
+        id: branch
+        if: steps.publicar.outputs.houve_publicacao == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          BRANCH="automation/publicar-posts-consultoria-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$BRANCH"
+          git add -A raio-x dados sitemap.xml
+          git commit -m "consultoria: publica ${{ steps.publicar.outputs.publicados }}"
+          git push --set-upstream origin "$BRANCH"
+          echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
+
+      - name: Criar Pull Request e fazer squash merge
+        if: steps.publicar.outputs.houve_publicacao == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ steps.branch.outputs.branch }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          PR_URL=$(gh pr create \
+            --repo "$GITHUB_REPOSITORY" \
+            --base main \
+            --head "$BRANCH" \
+            --title "consultoria: publica ${{ steps.publicar.outputs.publicados }}" \
+            --body "Publicação automática do Raio-X e do Dado sem resposta pelo workflow Publicar posts agendados (consultoria).")
+          gh pr merge "$PR_URL" \
+            --repo "$GITHUB_REPOSITORY" \
+            --squash \
+            --delete-branch
+
+      - name: Pedir build do Pages (garantia)
+        if: steps.publicar.outputs.houve_publicacao == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+
+      - name: Falhar se houve post inválido
+        if: always() && (steps.publicar.outputs.invalidos != '' || steps.simular.outputs.invalidos != '')
+        env:
+          INVALIDOS: ${{ steps.publicar.outputs.invalidos || steps.simular.outputs.invalidos }}
+        run: |
+          echo "::error::post.json inválido em raio-x/_agendados ou dados/_agendados: $INVALIDOS (ver o log do passo Publicar)"
+          exit 1
