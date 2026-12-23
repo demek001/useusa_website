@@ -97,7 +97,7 @@ body.captura .celular{margin:0;box-shadow:none;max-width:380px}
 body.captura .troca-wa{display:none}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style></head><body>
-<header><a class="brand" href="/opa/">Opa</a><nav><a href="/opa/recursos/">Recursos</a><a href="/opa/comparativo/">Comparativo</a><a href="/opa/demo/">Demonstração</a><a href="/opa/blog/">Blog</a><a class="bt-nav" href="/opa/cadastro/">Testar grátis</a></nav></header><main>
+<header><a class="brand" href="/opa/">Opa</a><nav><a href="/opa/recursos/">Recursos</a><a href="/opa/comparativo/">Comparativo</a><a href="/opa/demo/">Veja funcionando</a><a href="/opa/blog/">Blog</a><a class="bt-nav" href="/opa/cadastro/">Quero o Opa</a></nav></header><main>
 <h1>Veja como funciona.</h1>
 <p class="lead">Uma barbearia fictícia, a <strong>Barbearia Exemplo</strong>, com três barbeiros. Toque nas telas como se fosse no celular.</p>
 <p class="aviso-demo">Demonstração com dados 100% fictícios. Nada aqui é enviado, gravado ou cobrado.</p>
@@ -120,7 +120,7 @@ body.captura .troca-wa{display:none}
 <a class="bt-quero" href="/opa/cadastro/">Quero usar na minha barbearia</a>
 </section>
 </main><footer><p>Opa · CNPJ 66.824.150/0001-28.<br>Contato: <a href="mailto:contato@useusa.com.br">contato@useusa.com.br</a></p>
-<p><a href="/opa/recursos/">Recursos</a> · <a href="/opa/comparativo/">Comparativo</a> · <a href="/opa/demo/">Demonstração</a> · <a href="/opa/blog/">Blog</a> · <a href="mailto:contato@useusa.com.br?subject=Suporte%20Opa">Suporte</a> · <a href="/opa/seguranca/">Segurança</a> · <a href="/privacidade/">Política de privacidade</a> · <a href="/termos/">Termos de uso</a> · <a href="/exclusao-de-dados/">Exclusão de dados</a></p>
+<p><a href="/opa/recursos/">Recursos</a> · <a href="/opa/comparativo/">Comparativo</a> · <a href="/opa/demo/">Veja funcionando</a> · <a href="/opa/blog/">Blog</a> · <a href="mailto:contato@useusa.com.br?subject=Suporte%20Opa">Suporte</a> · <a href="/opa/seguranca/">Segurança</a> · <a href="/privacidade/">Política de privacidade</a> · <a href="/termos/">Termos de uso</a> · <a href="/exclusao-de-dados/">Exclusão de dados</a></p>
 <p>Para outros profissionais: <a href="/opa/salao-de-beleza/">Salão de beleza</a> · <a href="/opa/estetica/">Estética</a> · <a href="/opa/personal-trainer/">Personal trainer</a> · <a href="/opa/manicure/">Manicure</a></p></footer><script>
 (() => {
   "use strict";
@@ -165,7 +165,7 @@ body.captura .troca-wa{display:none}
   const tela = $("#tela"), explica = $("#explica");
   const textoExplica = {
     link: ["O link do barbeiro", "Cada barbeiro tem um endereço próprio. O cliente escolhe o serviço, o dia e o horário livre, informa o nome e confirma. Sem aplicativo e sem cadastro.", "Experimente: escolha um serviço, um horário e confirme."],
-    whats: ["Tudo no WhatsApp", "O cliente recebe a confirmação e o lembrete na véspera. O barbeiro recebe o aviso do novo horário e, no fim do atendimento, responde \"Chegou? Pagou?\" com dois toques.", "Troque entre a conversa do cliente e a do barbeiro, e toque nos botões."],
+    whats: ["Tudo no WhatsApp", "O cliente pede o horário por texto ou áudio e recebe a confirmação na conversa, com o link para remarcar ou cancelar. O barbeiro recebe o aviso do novo horário e, no fim do atendimento, responde \"Chegou? Pagou?\" com dois toques.", "Troque entre a conversa do cliente e a do barbeiro, e toque nos botões."],
     painel: ["Meta da semana", "O dono vê quanto fica com a casa (a cota de cada barbeiro mais os próprios atendimentos), o que já está marcado e quanto falta para a meta, dia a dia.", "Arraste a meta para ver a cor mudar: verde, amarelo ou vermelho."],
     fech: ["Fechamento com extrato", "No dia combinado, cada barbeiro recebe o extrato: atendimentos, faturado por Pix, cartão e dinheiro, a cota da casa e a chave Pix do dono. Ele paga direto ao dono e toca em \"Já paguei\".", "O Opa não recebe nem repassa dinheiro. Toque em \"Já paguei\" e depois confirme como dono."],
   };
@@ -221,10 +221,12 @@ body.captura .troca-wa{display:none}
   const conv = { cliente: [], barbeiro: [] };
   function montarConversas() {
     const sv = S.servico || SERVICOS[0], hr = S.hora || "14:00", d = S.dia, b = S.barbeiro, nome = S.nome || "Cliente Exemplo";
+    const outra = HORAS.find((x) => x !== hr && !OCUPADAS.has(x));
     conv.cliente = [
+      { lado: "sai", hora: "10:11", texto: `Oi! Tem horário ${diaTxt(d)}? Queria ${sv.nome.toLowerCase()} com o ${b.nome}.` },
+      { lado: "ent", hora: "10:11", texto: `Tenho estes com ${b.nome}, ${diaTxt(d)}:\n${[hr, outra].sort().join(" · ")}` },
+      { lado: "sai", hora: "10:12", texto: hr },
       { lado: "ent", hora: "10:12", texto: `✅ *Horário confirmado na Barbearia Exemplo*\n${sv.nome} com ${b.nome}\n${diaTxt(d)} às ${hr} · ${brl(sv.preco)}`, botoes: ["Remarcar", "Cancelar"] },
-      { data: "Véspera" },
-      { lado: "ent", hora: "18:00", texto: `⏰ Lembrete: amanhã, ${diaTxt(d)}, às ${hr}, você tem ${sv.nome.toLowerCase()} com ${b.nome} na Barbearia Exemplo.`, botoes: ["Confirmo", "Remarcar", "Cancelar"] },
     ];
     conv.barbeiro = [
       { lado: "ent", hora: "10:12", texto: `📅 *Novo agendamento*\n${nome} · ${sv.nome}\n${diaTxt(d)}, ${hr} · ${brl(sv.preco)}` },
@@ -242,7 +244,7 @@ body.captura .troca-wa{display:none}
     const hr = m.hora;
     lista.push({ lado: "sai", hora: hr, texto: botao });
     if (quem === "cliente") {
-      const resp = { Confirmo: "👍 Combinado! Até amanhã.", Remarcar: "🔄 Escolha o novo horário pelo seu link: os horários livres aparecem na hora.", Cancelar: "❌ Horário cancelado e liberado. Se quiser, agende de novo pelo link." }[botao];
+      const resp = { Remarcar: "🔄 O link abre os horários livres: escolha o novo e pronto.", Cancelar: "❌ Horário cancelado e liberado na agenda. Se quiser, é só pedir outro aqui." }[botao];
       lista.push({ lado: "ent", hora: hr, texto: resp });
     } else if (botao === "Chegou") {
       lista.push({ lado: "ent", hora: hr, texto: "💳 Como pagou?", botoes: ["Pix", "Cartão", "Dinheiro"] });
@@ -363,8 +365,7 @@ body.captura .troca-wa{display:none}
       link: () => { S.aba = "link"; S.passo = 0; },
       horarios: () => { S.aba = "link"; S.passo = 1; },
       confirmado: () => { S.aba = "link"; S.passo = 3; },
-      "wa-confirmacao": () => { S.aba = "whats"; S.quem = "cliente"; conv.cliente = conv0.cliente.slice(0, 1); },
-      "wa-lembrete": () => { S.aba = "whats"; S.quem = "cliente"; conv.cliente = conv0.cliente.slice(1); },
+      "wa-confirmacao": () => { S.aba = "whats"; S.quem = "cliente"; conv.cliente = conv0.cliente.slice(3, 4); },
       "wa-aviso": () => { S.aba = "whats"; S.quem = "barbeiro"; conv.barbeiro = conv0.barbeiro.slice(0, 1); },
       "wa-agenda": () => { S.aba = "whats"; S.quem = "barbeiro"; conv.barbeiro = conv0.barbeiro.slice(1, 3); },
       "wa-chegou": () => { S.aba = "whats"; S.quem = "barbeiro"; conv.barbeiro = [

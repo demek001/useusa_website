@@ -1,5 +1,5 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cadastro — Opa</title><meta name="description" content="Deixe seus dados e avise-me quando o Opa estiver no ar. 7 dias grátis em todos os planos.">
+<title>Cadastro — Opa</title><meta name="description" content="Deixe seus dados. Entramos em contato para ativar sua agenda. 7 dias grátis em todos os planos.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/opa/estilo.css">
@@ -26,9 +26,9 @@ legend{font:600 .95rem var(--fonte);margin-bottom:.35rem}
 .ok h2{margin:0 0 .4rem}
 .priv{font-size:.85rem;color:var(--muted)}
 </style></head><body>
-<header><a class="brand" href="/opa/">Opa</a><nav><a href="/opa/recursos/">Recursos</a><a href="/opa/comparativo/">Comparativo</a><a href="/opa/demo/">Demonstração</a><a href="/opa/blog/">Blog</a><a class="bt-nav" href="/opa/cadastro/">Testar grátis</a></nav></header><main>
+<header><a class="brand" href="/opa/">Opa</a><nav><a href="/opa/recursos/">Recursos</a><a href="/opa/comparativo/">Comparativo</a><a href="/opa/demo/">Veja funcionando</a><a href="/opa/blog/">Blog</a><a class="bt-nav" href="/opa/cadastro/">Quero o Opa</a></nav></header><main>
 <h1>Quero usar o Opa</h1>
-<p class="lead">Deixe seus dados e avisamos você assim que o Opa estiver no ar. 7 dias grátis em todos os planos.</p>
+<p class="lead">Deixe seus dados. Entramos em contato para ativar sua agenda. 7 dias grátis em todos os planos.</p>
 <p class="lead" id="plano-escolhido" hidden></p>
 <form class="form" id="form" novalidate>
 <label class="campo">Seu nome<input name="nome" required minlength="2" maxlength="80" autocomplete="name"></label>
@@ -63,14 +63,14 @@ legend{font:600 .95rem var(--fonte);margin-bottom:.35rem}
 <label class="campo">E-mail<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
 </div>
 <label class="isca" aria-hidden="true">Não preencha<input name="site" tabindex="-1" autocomplete="off"></label>
-<label class="aceite"><input type="checkbox" name="aceite" required> Aceito ser avisado por e-mail e WhatsApp quando o Opa estiver no ar.</label>
+<label class="aceite"><input type="checkbox" name="aceite" required> Aceito ser contatado por e-mail e WhatsApp para ativar minha agenda no Opa.</label>
 <div class="msg erro" id="erro" role="alert" hidden></div>
 <button class="bt" type="submit" id="enviar">Enviar</button>
-<p class="priv">Usamos estes dados só para avisar quando o Opa estiver no ar. Veja a <a href="/privacidade/">política de privacidade</a>.</p>
+<p class="priv">Usamos estes dados só para entrar em contato e ativar sua agenda. Veja a <a href="/privacidade/">política de privacidade</a>.</p>
 </form>
-<div class="ok" id="ok" role="status" tabindex="-1" hidden><h2>Recebido!</h2><p>Você será avisado quando o Opa estiver no ar.</p><p><a href="/opa/demo/">Ver a demonstração</a> · <a href="/opa/recursos/">Ver os recursos</a></p></div>
+<div class="ok" id="ok" role="status" tabindex="-1" hidden><h2>Recebido!</h2><p>Entramos em contato por e-mail ou WhatsApp para ativar sua agenda.</p><p><a href="/opa/demo/">Ver a demonstração</a> · <a href="/opa/recursos/">Ver os recursos</a></p></div>
 </main><footer><p>Opa · CNPJ 66.824.150/0001-28.<br>Contato: <a href="mailto:contato@useusa.com.br">contato@useusa.com.br</a></p>
-<p><a href="/opa/recursos/">Recursos</a> · <a href="/opa/comparativo/">Comparativo</a> · <a href="/opa/demo/">Demonstração</a> · <a href="/opa/blog/">Blog</a> · <a href="mailto:contato@useusa.com.br?subject=Suporte%20Opa">Suporte</a> · <a href="/opa/seguranca/">Segurança</a> · <a href="/privacidade/">Política de privacidade</a> · <a href="/termos/">Termos de uso</a> · <a href="/exclusao-de-dados/">Exclusão de dados</a></p>
+<p><a href="/opa/recursos/">Recursos</a> · <a href="/opa/comparativo/">Comparativo</a> · <a href="/opa/demo/">Veja funcionando</a> · <a href="/opa/blog/">Blog</a> · <a href="mailto:contato@useusa.com.br?subject=Suporte%20Opa">Suporte</a> · <a href="/opa/seguranca/">Segurança</a> · <a href="/privacidade/">Política de privacidade</a> · <a href="/termos/">Termos de uso</a> · <a href="/exclusao-de-dados/">Exclusão de dados</a></p>
 <p>Para outros profissionais: <a href="/opa/salao-de-beleza/">Salão de beleza</a> · <a href="/opa/estetica/">Estética</a> · <a href="/opa/personal-trainer/">Personal trainer</a> · <a href="/opa/manicure/">Manicure</a></p></footer><script>
 (() => {
   "use strict";
@@ -113,7 +113,7 @@ legend{font:600 .95rem var(--fonte);margin-bottom:.35rem}
     erro.hidden = true;
     if (!form.checkValidity()) {
       const primeiro = form.querySelector(":invalid");
-      const nomes = { nome: "seu nome", estabelecimento: "o nome do estabelecimento", endereco: "o endereço", profissionais: "quantos profissionais atendem (de 1 a 50)", tipo: "o tipo do estabelecimento", tipo_outro: "qual é o tipo do estabelecimento", sistema_atual: "se usa algum sistema de agendamento", sistema_outro: "qual sistema de agendamento usa", whatsapp: "o WhatsApp", email: "o e-mail", aceite: "o aceite para ser avisado" };
+      const nomes = { nome: "seu nome", estabelecimento: "o nome do estabelecimento", endereco: "o endereço", profissionais: "quantos profissionais atendem (de 1 a 50)", tipo: "o tipo do estabelecimento", tipo_outro: "qual é o tipo do estabelecimento", sistema_atual: "se usa algum sistema de agendamento", sistema_outro: "qual sistema de agendamento usa", whatsapp: "o WhatsApp", email: "o e-mail", aceite: "o aceite para o contato" };
       mostrarErro(`Confira ${nomes[primeiro?.name] || "os campos"}.`);
       primeiro?.focus();
       return;

@@ -18,7 +18,7 @@
 <rect x="276" y="282" width="88" height="40" rx="12" fill="#d9fdd3"/>
 <text x="320" y="307" text-anchor="middle" font-weight="800" font-size="14">10:20 ✓✓</text>
 <rect x="16" y="340" width="262" height="112" rx="12" fill="#fcfcfa"/>
-<text font-size="14"><tspan x="30" y="366" font-weight="800">✅ Horário confirmado</tspan><tspan x="30" y="390">Corte · sábado 20/12 às 10:20</tspan><tspan x="30" y="412">Na véspera, mando o lembrete.</tspan></text>
+<text font-size="14"><tspan x="30" y="366" font-weight="800">✅ Horário confirmado</tspan><tspan x="30" y="390">Corte · sábado 20/12 às 10:20</tspan><tspan x="30" y="412">Para mudar, use o link abaixo.</tspan></text>
 <text x="30" y="438" font-size="12" fill="#5d6672">10:21</text>
 <g font-weight="800" font-size="13" fill="#0a7cb0" text-anchor="middle">
 <rect x="16" y="458" width="128" height="36" rx="10" fill="#fcfcfa"/><text x="80" y="481">Remarcar</text>
