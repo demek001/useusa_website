@@ -13,6 +13,6 @@
 <circle cx="556" cy="99" r="11" fill="#fcfcfa"/>
 <rect x="545" y="140" width="140" height="70" rx="10" fill="#fff"/>
 <text font-family="Manrope,system-ui,sans-serif" font-size="12" fill="#17202b"><tspan x="555" y="162" font-weight="800">⏰ Lembrete</tspan><tspan x="555" y="180">Amanhã às 10:20</tspan><tspan x="555" y="197">com Diego</tspan></text>
-<rect x="545" y="218" width="140" height="28" rx="8" fill="#fff"/><text x="615" y="237" text-anchor="middle" font-family="Manrope,system-ui,sans-serif" font-weight="800" font-size="11" fill="#0a7cb0">Opa, confirmo · Remarcar</text>
-<rect x="580" y="262" width="105" height="32" rx="10" fill="#d9fdd3"/><text x="592" y="283" font-family="Manrope,system-ui,sans-serif" font-size="12" fill="#17202b">Opa, confirmo</text>
+<rect x="545" y="218" width="140" height="28" rx="8" fill="#fff"/><text x="615" y="237" text-anchor="middle" font-family="Manrope,system-ui,sans-serif" font-weight="800" font-size="11" fill="#0a7cb0">Confirmo · Remarcar</text>
+<rect x="580" y="262" width="105" height="32" rx="10" fill="#d9fdd3"/><text x="592" y="283" font-family="Manrope,system-ui,sans-serif" font-size="12" fill="#17202b">Confirmo</text>
 </svg>
