@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" role="img" aria-labelledby="t"><title id="t">Ilustração: a semana da recepção com folga na quinta e no domingo e, ao lado, um celular marcando um horário na quinta</title>
+<rect width="800" height="420" fill="#f4f4f1"/>
+<rect x="40" y="50" width="470" height="300" rx="24" fill="#fcfcfa" stroke="#e6e7e3" stroke-width="2"/>
+<rect x="40" y="50" width="470" height="64" rx="24" fill="#17202b"/><rect x="40" y="90" width="470" height="24" fill="#17202b"/>
+<text x="275" y="91" text-anchor="middle" font-family="Manrope,system-ui,sans-serif" font-weight="800" font-size="24" fill="#fcfcfa">RECEPÇÃO · 5x2</text>
+<text x="88" y="150" text-anchor="middle" font-family="Manrope,system-ui,sans-serif" font-weight="800" font-size="15" fill="#5d6672">SEG</text><rect x="62" y="166" width="52" height="150" rx="10" fill="#0b6b5d"/><text x="150" y="150" text-anchor="middle" font-family="Manrope,system-ui,sans-serif" font-weight="800" font-size="15" fill="#5d6672">TER</text><rect x="124" y="166" width="52" height="150" rx="10" fill="#0b6b5d"/><text x="212" y="150" text-anchor="middle" font-family="Manrope,system-ui,sans-serif" font-weight="800" font-size="15" fill="#5d6672">QUA</text><rect x="186" y="166" width="52" height="150" rx="10" fill="#0b6b5d"/><text x="274" y="150" text-anchor="middle" font-family="Manrope,system-ui,sans-serif" font-weight="800" font-size="15" fill="#e0573f">QUI</text><rect x="248" y="166" width="52" height="150" rx="10" fill="#fcfcfa" stroke="#e0573f" stroke-width="3" stroke-dasharray="7 6"/><text transform="translate(280 241) rotate(-90)" text-anchor="middle" font-family="Manrope,system-ui,sans-serif" font-weight="800" font-size="18" fill="#e0573f">FOLGA</text><text x="336" y="150" text-anchor="middle" font-family="Manrope,system-ui,sans-serif" font-weight="800" font-size="15" fill="#5d6672">SEX</text><rect x="310" y="166" width="52" height="150" rx="10" fill="#0b6b5d"/><text x="398" y="150" text-anchor="middle" font-family="Manrope,system-ui,sans-serif" font-weight="800" font-size="15" fill="#5d6672">SÁB</text><rect x="372" y="166" width="52" height="150" rx="10" fill="#0b6b5d"/><text x="460" y="150" text-anchor="middle" font-family="Manrope,system-ui,sans-serif" font-weight="800" font-size="15" fill="#e0573f">DOM</text><rect x="434" y="166" width="52" height="150" rx="10" fill="#fcfcfa" stroke="#e0573f" stroke-width="3" stroke-dasharray="7 6"/><text transform="translate(466 241) rotate(-90)" text-anchor="middle" font-family="Manrope,system-ui,sans-serif" font-weight="800" font-size="18" fill="#e0573f">FOLGA</text>
+<rect x="548" y="22" width="212" height="368" rx="32" fill="#17202b"/>
+<rect x="560" y="38" width="188" height="336" rx="22" fill="#efe7dd"/>
+<rect x="560" y="38" width="188" height="50" rx="22" fill="#0b6b5d"/><rect x="560" y="66" width="188" height="22" fill="#0b6b5d"/>
+<text x="576" y="70" font-family="Manrope,system-ui,sans-serif" font-weight="800" font-size="16" fill="#fcfcfa">Salão · quinta</text>
+<rect x="604" y="102" width="134" height="56" rx="13" fill="#d9fdd3"/>
+<rect x="570" y="172" width="140" height="78" rx="13" fill="#fcfcfa"/>
+<rect x="652" y="264" width="86" height="34" rx="13" fill="#d9fdd3"/>
+<rect x="570" y="312" width="150" height="46" rx="13" fill="#fcfcfa"/>
+<g font-family="Manrope,system-ui,sans-serif" font-size="14" fill="#17202b"><text x="616" y="125">Tem horário</text><text x="616" y="145">no sábado?</text>
+<text x="582" y="195">Tenho estes:</text><text x="582" y="217" font-weight="800" fill="#0b6b5d">10h20</text><text x="582" y="238" font-weight="800" fill="#0b6b5d">14h</text>
+<text x="695" y="286" text-anchor="middle" font-weight="800">10h20</text><text x="582" y="340" font-weight="800">Confirmado ✓</text></g>
+<rect x="60" y="402" width="680" height="8" rx="4" fill="#e6e7e3"/>
+</svg>
